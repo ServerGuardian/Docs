@@ -14,7 +14,9 @@ pnpm dev        # http://localhost:5190
 pnpm build      # static site in docs/.vitepress/dist
 ```
 
-Checks: `pnpm typecheck`, `pnpm lint`, `pnpm format`.
+Checks: `pnpm typecheck`, `pnpm lint`, `pnpm format`, `pnpm test`.
+
+`pnpm test` checks the pages themselves (every link and `#anchor` resolves, every page is in the sidebar, no placeholder text, every code fence has a language) and the docs against the code: the plugin settings, webhook events, partner routes, environment variables and limits the pages state must exist in the sibling repositories (`../BeamMP_Plugin`, `../FiveM_Plugin`, `../Minecraft_Plugin`, `../Backend`, `../App-Frontend`). Without a sibling folder those checks skip with a message and the rest still run. When the docs and the code disagree, fix whichever is wrong; do not loosen the test.
 
 ## Layout
 
