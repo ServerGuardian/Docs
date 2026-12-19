@@ -11,7 +11,7 @@ The resource passes its automated tests against a simulated FiveM server. It has
 1. Put the repository's contents in a resource folder named `serverguardian` (the folder name is the resource name).
 2. Add this to `server.cfg`:
 
-```
+```text
 set serverguardian_api_base "https://api.serverguardian.example"
 set serverguardian_api_key  "sg_xxxxxxxx_your-key-here"
 ensure serverguardian

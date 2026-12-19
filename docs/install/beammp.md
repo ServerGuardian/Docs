@@ -15,6 +15,12 @@ The plugin passes its automated tests against a simulated BeamMP server. It has 
 5. Make sure **`curl`** is installed on the host. BeamMP's Lua cannot make web requests itself, so the plugin calls `curl`.
 6. Restart the server.
 
+Other settings in `config.json`, all optional:
+
+- `timeoutSeconds`: how long the plugin waits for ServerGuardian before it gives up on a request and applies `failMode` (default `3`).
+- `curlPath`: the `curl` to run, if it is not on the server's `PATH` (default `curl`).
+- `bannerStyle`: the badge the plugin prints to the console when it starts. `auto` (the default) draws it in braille dots where the console can show them and in plain ASCII on Windows; `braille` and `ascii` force one.
+
 ## The notice popup
 
 With the client mod in `Resources/Client/`, the plugin sends the notice to the player's game when it has finished loading and checks the player once it has been shown. The plugin says `client mod found` or `client mod not found` in the console when it starts. A player whose game does not answer within `popupFallbackSeconds` (default 45) gets the notice in chat instead and is checked then.

@@ -10,7 +10,7 @@ Reports work with the latest BeamMP, FiveM and Minecraft plugins. They are **off
 
 In the plugin's [config file](/guide/settings), set `reports` to on. The plugin then offers every player a command:
 
-```
+```text
 /report <player> <category> [note]
 ```
 
