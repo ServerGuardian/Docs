@@ -1,0 +1,29 @@
+name: Audit
+
+# Known vulnerabilities in the dependencies. `pnpm audit` reads the lockfile, so nothing is installed.
+# It is its own workflow so that a new advisory never stops an image or a fix from shipping: the run
+# goes red and someone looks. It runs when the dependencies change and every Monday, because advisories
+# appear without a commit. High and critical findings fail it; the first step prints everything.
+
+on:
+  push:
+    paths: [package.json, pnpm-lock.yaml, pnpm-workspace.yaml, .github/workflows/audit.yml]
+  pull_request:
+    paths: [package.json, pnpm-lock.yaml, pnpm-workspace.yaml, .github/workflows/audit.yml]
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - name: Everything found, for the log
+        run: pnpm audit --ignore-registry-errors
+        continue-on-error: true
+      - name: High and critical findings fail the run
+        run: pnpm audit --audit-level high --ignore-registry-errors
