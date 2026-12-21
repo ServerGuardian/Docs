@@ -11,8 +11,8 @@ There are two files, and they go in different places:
 | `serverguardian-beammp.zip` | The server plugin                      | **Unzip** it into `Resources/Server/`                       |
 | `ServerGuardianClient.zip`  | The client mod (optional, recommended) | Put it **as it is, still zipped,** into `Resources/Client/` |
 
-1. **Server plugin.** Unzip `serverguardian-beammp.zip` into your BeamMP server's `Resources/Server/` folder. That makes a `ServerGuardian` folder there, with `main.lua`, `sg_core.lua` and `config.example.json` in it.
-2. **Settings.** In `Resources/Server/ServerGuardian/`, copy `config.example.json` to `config.json`, and set `apiBase` and `apiKey` (the address and the key from the portal). Keep `config.json` readable only by the server's user.
+1. **Server plugin.** Unzip `serverguardian-beammp.zip` into your BeamMP server's `Resources/Server/` folder. That makes a `ServerGuardian` folder there, with `main.lua`, `sg_core.lua` and `config.json` in it.
+2. **Settings.** In `Resources/Server/ServerGuardian/`, open `config.json` and set `apiKey` (the key from the portal). `apiBase` is already the ServerGuardian address; change it only if the portal shows a different one. Keep `config.json` readable only by the server's user.
 3. Optional: `noticeDelaySeconds` in `config.json` (default 15). BeamMP tells plugins a player has joined while their game is still loading, so the plugin shows its notice and checks the player when their first car spawns or they first speak, or after this many seconds, whichever is first. `0` acts at once, and the notice may be missed.
 4. **Client mod (recommended).** Put **`ServerGuardianClient.zip`** in the server's `Resources/Client/` folder. Do not unzip it: BeamMP sends the zip to each player when they join, so there is nothing for players to install. It shows the join notice as a popup in the game once their game has finished loading, then tells the server it was shown. Without it the notice is sent in chat after the wait in step 3. See [the notice popup](#the-notice-popup) below.
 5. Make sure **`curl`** is installed on the host. BeamMP's Lua cannot make web requests itself, so the plugin calls `curl`.
@@ -24,7 +24,7 @@ You end up with:
 Resources/
   Server/
     ServerGuardian/
-      main.lua  sg_core.lua  config.example.json  config.json  (config.json is yours)
+      main.lua  sg_core.lua  config.json  (config.json is yours to edit)
   Client/
     ServerGuardianClient.zip
 ```

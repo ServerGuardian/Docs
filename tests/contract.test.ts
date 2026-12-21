@@ -88,19 +88,18 @@ describe("the settings page itself", () => {
 });
 
 suiteNeeding("BeamMP plugin (../BeamMP_Plugin)", ["BeamMP_Plugin"], () => {
-  const config = (): Json =>
-    JSON.parse(readSibling("BeamMP_Plugin", "config.example.json")) as Json;
+  const config = (): Json => JSON.parse(readSibling("BeamMP_Plugin", "config.json")) as Json;
   const lua = (): string => readSibling("BeamMP_Plugin", "main.lua");
   const doc = page("install/beammp.md");
 
   it("the install steps name files the plugin repository really has", () => {
-    for (const file of ["main.lua", "sg_core.lua", "config.example.json"]) {
+    for (const file of ["main.lua", "sg_core.lua", "config.json"]) {
       expect(inlineCode(doc), `docs no longer mention ${file}`).toContain(file);
       expect(exists("BeamMP_Plugin", file), `${file} is missing from BeamMP_Plugin`).toBe(true);
     }
   });
 
-  it("every config.json option the docs describe exists in config.example.json or main.lua", () => {
+  it("every config.json option the docs describe exists in config.json or main.lua", () => {
     const documented = [
       "noticeDelaySeconds",
       "clientPopup",
@@ -127,7 +126,7 @@ suiteNeeding("BeamMP plugin (../BeamMP_Plugin)", ["BeamMP_Plugin"], () => {
       // ... and the plugin must read it: present in the example file, or read from the decoded config.
       const inExample = getPath(config(), key) !== undefined;
       const inLua = new RegExp(`decoded\\.${leaf}\\b|\\b${leaf}\\s*=`).test(lua());
-      if (!inExample && !inLua) missing.push(`${key}: not in config.example.json or main.lua`);
+      if (!inExample && !inLua) missing.push(`${key}: not in config.json or main.lua`);
     }
     expect(missing).toEqual([]);
   });
