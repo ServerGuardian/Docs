@@ -88,18 +88,28 @@ describe("the settings page itself", () => {
 });
 
 suiteNeeding("BeamMP plugin (../BeamMP_Plugin)", ["BeamMP_Plugin"], () => {
-  const config = (): Json => JSON.parse(readSibling("BeamMP_Plugin", "config.json")) as Json;
+  // The settings file the plugin writes when it finds none lives in main.lua (DEFAULT_CONFIG).
+  const config = (): Json => {
+    const match = /DEFAULT_CONFIG = \[==\[([\s\S]*?)\]==\]/.exec(
+      readSibling("BeamMP_Plugin", "main.lua"),
+    );
+    if (!match?.[1]) throw new Error("BeamMP_Plugin/main.lua has no DEFAULT_CONFIG");
+    return JSON.parse(match[1]) as Json;
+  };
   const lua = (): string => readSibling("BeamMP_Plugin", "main.lua");
   const doc = page("install/beammp.md");
 
   it("the install steps name files the plugin repository really has", () => {
-    for (const file of ["main.lua", "sg_core.lua", "config.json"]) {
+    for (const file of ["main.lua", "sg_core.lua"]) {
       expect(inlineCode(doc), `docs no longer mention ${file}`).toContain(file);
       expect(exists("BeamMP_Plugin", file), `${file} is missing from BeamMP_Plugin`).toBe(true);
     }
+    // The settings file is written by the plugin on its first start, so it is named but not shipped.
+    expect(inlineCode(doc)).toContain("config.json");
+    expect(exists("BeamMP_Plugin", "config.json")).toBe(false);
   });
 
-  it("every config.json option the docs describe exists in config.json or main.lua", () => {
+  it("every config.json option the docs describe exists in the plugin's default config or main.lua", () => {
     const documented = [
       "noticeDelaySeconds",
       "clientPopup",
@@ -126,7 +136,7 @@ suiteNeeding("BeamMP plugin (../BeamMP_Plugin)", ["BeamMP_Plugin"], () => {
       // ... and the plugin must read it: present in the example file, or read from the decoded config.
       const inExample = getPath(config(), key) !== undefined;
       const inLua = new RegExp(`decoded\\.${leaf}\\b|\\b${leaf}\\s*=`).test(lua());
-      if (!inExample && !inLua) missing.push(`${key}: not in config.json or main.lua`);
+      if (!inExample && !inLua) missing.push(`${key}: not in the default config or main.lua`);
     }
     expect(missing).toEqual([]);
   });
@@ -461,3 +471,32 @@ suiteNeeding("Portal (../App-Frontend)", ["App-Frontend"], () => {
     expect(problems).toEqual([]);
   });
 });
+
+suiteNeeding(
+  "BeamMP settings file in the portal (../App-Frontend)",
+  ["BeamMP_Plugin", "App-Frontend"],
+  () => {
+    const template = (source: string, marker: RegExp): Json => {
+      const match = marker.exec(source);
+      if (!match?.[1]) throw new Error(`no settings template found with ${marker}`);
+      return JSON.parse(match[1]) as Json;
+    };
+
+    it("the file the portal lets people download holds exactly the options the plugin writes", () => {
+      const plugin = template(
+        readSibling("BeamMP_Plugin", "main.lua"),
+        /DEFAULT_CONFIG = \[==\[([\s\S]*?)\]==\]/,
+      );
+      const portal = template(
+        readSibling("App-Frontend", "src/lib/beammp-config.ts"),
+        /BEAMMP_CONFIG_TEMPLATE = `([\s\S]*?)`/,
+      );
+      // The address and key are filled in by the portal; everything else must be the same.
+      expect({ ...portal, apiBase: "", apiKey: "" }).toEqual({
+        ...plugin,
+        apiBase: "",
+        apiKey: "",
+      });
+    });
+  },
+);

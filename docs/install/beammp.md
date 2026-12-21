@@ -11,8 +11,8 @@ There are two files, and they go in different places:
 | `serverguardian-beammp.zip` | The server plugin                      | **Unzip** it into `Resources/Server/`                       |
 | `ServerGuardianClient.zip`  | The client mod (optional, recommended) | Put it **as it is, still zipped,** into `Resources/Client/` |
 
-1. **Server plugin.** Unzip `serverguardian-beammp.zip` into your BeamMP server's `Resources/Server/` folder. That makes a `ServerGuardian` folder there, with `main.lua`, `sg_core.lua` and `config.json` in it.
-2. **Settings.** In `Resources/Server/ServerGuardian/`, open `config.json` and set `apiKey` (the key from the portal). `apiBase` is already the ServerGuardian address; change it only if the portal shows a different one. Keep `config.json` readable only by the server's user.
+1. **Server plugin.** Unzip `serverguardian-beammp.zip` into your BeamMP server's `Resources/Server/` folder. That makes a `ServerGuardian` folder there, with `main.lua` and `sg_core.lua` in it.
+2. **Settings.** The plugin reads `config.json` from `Resources/Server/ServerGuardian/`. Either make a key on your server's page in the portal and choose **Download config.json**, which already has the address and your key in it, and put that file in the folder. Or start the server once: the plugin writes a `config.json` with every option at its default, and stops until you open it and set `apiKey` to your key. `apiBase` already holds the ServerGuardian address; change it only if the portal shows a different one. Keep `config.json` readable only by the server's user.
 3. Optional: `noticeDelaySeconds` in `config.json` (default 15). BeamMP tells plugins a player has joined while their game is still loading, so the plugin shows its notice and checks the player when their first car spawns or they first speak, or after this many seconds, whichever is first. `0` acts at once, and the notice may be missed.
 4. **Client mod (recommended).** Put **`ServerGuardianClient.zip`** in the server's `Resources/Client/` folder. Do not unzip it: BeamMP sends the zip to each player when they join, so there is nothing for players to install. It shows the join notice as a popup in the game once their game has finished loading, then tells the server it was shown. Without it the notice is sent in chat after the wait in step 3. See [the notice popup](#the-notice-popup) below.
 5. Make sure **`curl`** is installed on the host. BeamMP's Lua cannot make web requests itself, so the plugin calls `curl`.
@@ -24,12 +24,12 @@ You end up with:
 Resources/
   Server/
     ServerGuardian/
-      main.lua  sg_core.lua  config.json  (config.json is yours to edit)
+      main.lua  sg_core.lua  config.json  (config.json is made for you and is yours to edit)
   Client/
     ServerGuardianClient.zip
 ```
 
-**Updating.** Unzip the new `serverguardian-beammp.zip` over the old folder and replace `ServerGuardianClient.zip`, then restart. Your `config.json` is not in the zip, so it is kept.
+**Updating.** Unzip the new `serverguardian-beammp.zip` over the old folder and replace `ServerGuardianClient.zip`, then restart. Your `config.json` is not in the zip, so it is kept, and the plugin never changes it. If the new version has options your file lacks, the console says which ones, the defaults are used, and a `config.defaults.json` beside the file lists every option so you can copy the ones you want.
 
 Other settings in `config.json`, all optional:
 
