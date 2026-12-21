@@ -46,7 +46,7 @@ It shows **people on your team and your own servers**, never a player: no player
 
 ## Limits
 
-How many people a team can hold depends on your plan; the Team page shows yours. Pending invitations count. You can send a limited number of new invitations an hour. These are first guesses and may change.
+How many people a team can hold depends on your plan, the owner included: 3 on Free, 10 on Pro and 25 on Business. The Team page shows yours. Pending invitations count. You can send a limited number of new invitations an hour.
 
 ## Keep it safe
 
