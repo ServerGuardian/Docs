@@ -2,6 +2,10 @@
 
 A webhook sends an event to an address you choose, for example a Discord relay or your own bot, when something happens on your servers. Set them up under **Webhooks** in the portal. Only owners can create or change them.
 
+::: info Business plan
+Webhooks are part of the **Business** plan. On Free and Pro the **Webhooks** page explains this and you cannot add one. If a plan ends, your endpoints stay saved but nothing is sent to them, and they work again if the plan comes back.
+:::
+
 ## Events
 
 | Event            | When                                                                                      |
@@ -68,6 +72,9 @@ Each request carries these headers:
 | `SG-Signature` | `t=<unix seconds>,v1=<hex>`                    |
 | `SG-Event`     | The event type                                 |
 | `SG-Delivery`  | The delivery id (the same as `id` in the body) |
+| `User-Agent`   | `ServerGuardian-Webhooks/1.0`                  |
+
+The `User-Agent` names us and the feature, so you can recognise or filter our requests. The number changes only if the shape of a delivery changes in a way that could break a receiver. Do not rely on it alone to trust a request: the signature is what proves it came from us.
 
 The signature is an HMAC-SHA-256, with your endpoint's signing secret (it starts `whsec_`), of the timestamp, a full stop and the **raw request body**. Check it before you trust anything, compare it in constant time, and reject a timestamp more than five minutes old.
 

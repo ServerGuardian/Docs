@@ -20,7 +20,7 @@ Every event names the join the plugin already reported for that player, so it be
 
 ## How long they are kept
 
-- Always passed to your webhooks, as soon as they happen.
+- Passed to your [webhooks](/operators/webhooks) as soon as they happen, on the plan that has webhooks (Business).
 - Kept in the portal only on plans that keep event history. How many days is shown at the top of the page. A plan with none keeps nothing, and the page stays empty.
 - **Nothing at all** (not kept, and not sent to webhooks) for a player handled as a likely minor, or on a [youth-oriented](/guide/getting-started) server, or for a player who has asked us to erase their data.
 - Deleted when a player asks us to erase their data, and included in the download of their data.
