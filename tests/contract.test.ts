@@ -287,11 +287,12 @@ suiteNeeding("Minecraft plugin (../Minecraft_Plugin)", ["Minecraft_Plugin"], () 
     ).toContain("BAN_SYNC_SECONDS = 30");
   });
 
-  it("needs JDK 21 to build and installs as the ServerGuardian plugin with a /report command", () => {
-    expect(doc.body).toContain("JDK 21");
-    expect(readSibling("Minecraft_Plugin", "build.gradle.kts")).toContain(
-      "JavaLanguageVersion.of(21)",
-    );
+  it("needs JDK 21 or newer to build and installs as the ServerGuardian plugin with a /report command", () => {
+    expect(doc.body).toContain("JDK 21 or newer");
+    // Any JDK from 21 up builds it, and the jar holds Java 21 class files (what Paper 1.21 runs).
+    const build = readSibling("Minecraft_Plugin", "build.gradle.kts");
+    expect(build).toContain("val javaRelease = 21");
+    expect(build).toContain("options.release.set(javaRelease)");
     const plugin = readSibling("Minecraft_Plugin", "src/main/resources/plugin.yml");
     expect(plugin).toMatch(/^name: ServerGuardian$/m);
     expect(plugin).toMatch(/^ {2}report:$/m);
