@@ -4,16 +4,36 @@
 The plugin passes its automated tests against a simulated BeamMP server. It has not run on a real one.
 :::
 
-**Download:** the **Install the plugin** card on your server's page in the portal. The source is in the [BeamMP_Plugin](https://github.com/ServerGuardian/BeamMP_Plugin) repository. The key for step 2 comes from **API keys** in the portal (see [getting started](/guide/getting-started)).
+**Download:** the [latest release](https://github.com/ServerGuardian/BeamMP_Plugin/releases/latest) on GitHub, or the **Install the plugin** card on your server's page in the portal, which links to the same files. The source is in the [BeamMP_Plugin](https://github.com/ServerGuardian/BeamMP_Plugin) repository. The key for step 2 comes from **API keys** in the portal (see [getting started](/guide/getting-started)).
 
 ## Install
 
-1. Copy `main.lua`, `sg_core.lua` and `config.example.json` into `Resources/Server/ServerGuardian/` on your BeamMP server.
-2. Copy `config.example.json` to `config.json`, and set `apiBase` and `apiKey` (the key you made in the portal). Keep `config.json` readable only by the server's user.
+There are two files, and they go in different places:
+
+| File                        | What it is                             | Where it goes                                               |
+| --------------------------- | -------------------------------------- | ----------------------------------------------------------- |
+| `serverguardian-beammp.zip` | The server plugin                      | **Unzip** it into `Resources/Server/`                       |
+| `ServerGuardianClient.zip`  | The client mod (optional, recommended) | Put it **as it is, still zipped,** into `Resources/Client/` |
+
+1. **Server plugin.** Unzip `serverguardian-beammp.zip` into your BeamMP server's `Resources/Server/` folder. That makes a `ServerGuardian` folder there, with `main.lua`, `sg_core.lua` and `config.example.json` in it.
+2. **Settings.** In `Resources/Server/ServerGuardian/`, copy `config.example.json` to `config.json`, and set `apiBase` and `apiKey` (the address and the key from the portal). Keep `config.json` readable only by the server's user.
 3. Optional: `noticeDelaySeconds` in `config.json` (default 15). BeamMP tells plugins a player has joined while their game is still loading, so the plugin shows its notice and checks the player when their first car spawns or they first speak, or after this many seconds, whichever is first. `0` acts at once, and the notice may be missed.
-4. Recommended: put **`ServerGuardianClient.zip`** (the client mod, from the **Install the plugin** card in the portal) in the server's `Resources/Client/` folder. Players download it automatically, and it shows the join notice as a popup in the game once their game has finished loading, then tells the server it was shown. Without it the notice is sent in chat after the wait in step 3. See [the notice popup](#the-notice-popup) below.
+4. **Client mod (recommended).** Put **`ServerGuardianClient.zip`** in the server's `Resources/Client/` folder. Do not unzip it: BeamMP sends the zip to each player when they join, so there is nothing for players to install. It shows the join notice as a popup in the game once their game has finished loading, then tells the server it was shown. Without it the notice is sent in chat after the wait in step 3. See [the notice popup](#the-notice-popup) below.
 5. Make sure **`curl`** is installed on the host. BeamMP's Lua cannot make web requests itself, so the plugin calls `curl`.
-6. Restart the server.
+6. Restart the server. The console prints a banner with the plugin's version, whether the client mod was found, and whether the connection and the key worked.
+
+You end up with:
+
+```text
+Resources/
+  Server/
+    ServerGuardian/
+      main.lua  sg_core.lua  config.example.json  config.json  (config.json is yours)
+  Client/
+    ServerGuardianClient.zip
+```
+
+**Updating.** Unzip the new `serverguardian-beammp.zip` over the old folder and replace `ServerGuardianClient.zip`, then restart. Your `config.json` is not in the zip, so it is kept.
 
 Other settings in `config.json`, all optional:
 
