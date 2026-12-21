@@ -2,9 +2,7 @@
 
 If you rent game servers, you can offer ServerGuardian to your customers as an add-on. You set the customer up through our API, we email them an invitation, and **you** pay us, not them. Your customer gets the Pro plan while you cover them, or the Business plan if your agreement includes it.
 
-::: warning Draft
-The partner programme is not open yet. Terms, prices and the partner agreement are agreed with each partner before keys are issued, and all of this page is subject to that agreement.
-:::
+Terms, prices and the partner agreement are agreed with each partner before keys are issued, and everything on this page is subject to that agreement.
 
 ## How it works
 

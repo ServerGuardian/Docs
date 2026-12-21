@@ -1,14 +1,10 @@
 # Minecraft (Paper)
 
-::: warning Not yet tried on a live server
-The plugin compiles and has unit tests for its plain logic, but it has not run on a real Paper server.
-:::
-
-The plugin is in the [Minecraft_Plugin](https://github.com/ServerGuardian/Minecraft_Plugin) repository. It needs JDK 21 or newer to build (the jar is always built for Java 21, which is what Paper 1.21 runs), and there is no ready-made jar to download yet. The key for step 3 comes from **API keys** in the portal (see [getting started](/guide/getting-started)).
+The plugin is in the [Minecraft_Plugin](https://github.com/ServerGuardian/Minecraft_Plugin) repository. Get the jar from the **Install the plugin** card on your server's page in the portal, or build it yourself: that needs JDK 21 or newer (the jar is always built for Java 21, which is what Paper 1.21 runs). The key for step 3 comes from **API keys** in the portal (see [getting started](/guide/getting-started)).
 
 ## Install
 
-1. Build the plugin with `gradle build`. The jar is in `build/libs/`.
+1. Get the jar (see above). If you build it, run `gradle build`: the jar is in `build/libs/`.
 2. Copy the jar into the server's `plugins/` folder, and start the server once.
 3. Edit `plugins/ServerGuardian/config.yml` (your API key and address), then restart.
 

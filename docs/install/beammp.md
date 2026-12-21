@@ -1,9 +1,5 @@
 # BeamMP
 
-::: warning Not yet tried on a live server
-The plugin passes its automated tests against a simulated BeamMP server. It has not run on a real one.
-:::
-
 **Download:** the [latest release](https://github.com/ServerGuardian/BeamMP_Plugin/releases/latest) on GitHub, or the **Install the plugin** card on your server's page in the portal, which links to the same files. The source is in the [BeamMP_Plugin](https://github.com/ServerGuardian/BeamMP_Plugin) repository. The key for step 2 comes from **API keys** in the portal (see [getting started](/guide/getting-started)).
 
 ## Install
@@ -57,7 +53,7 @@ The notice itself comes from ServerGuardian and cannot be changed here.
 
 ### The report window
 
-With the client mod and [player reports](/operators/reports) turned on, a player who types `/report` on its own gets a window with a list of the other players and a list of reasons, instead of having to type the command. The typed command still works, and a player without the mod uses it. In `config.json`, `reportWindow` has `enabled` (`false` keeps only the typed command), `title`, and `reasons`: the categories to offer (`cheating`, `griefing`, `harassment`, `hate_or_abuse`, `other`), each either an id or `{ "id": "griefing", "label": "Wrecking other cars" }` to rename it. By default all five are offered. Guests (players with no BeamMP account) cannot be reported. The popup has not been run inside the game by us yet: tell us how it looks.
+With the client mod and [player reports](/operators/reports) turned on, a player who types `/report` on its own gets a window with a list of the other players and a list of reasons, instead of having to type the command. The typed command still works, and a player without the mod uses it. In `config.json`, `reportWindow` has `enabled` (`false` keeps only the typed command), `title`, and `reasons`: the categories to offer (`cheating`, `griefing`, `harassment`, `hate_or_abuse`, `other`), each either an id or `{ "id": "griefing", "label": "Wrecking other cars" }` to rename it. By default all five are offered. Guests (players with no BeamMP account) cannot be reported.
 
 ## Recording bans
 
@@ -85,4 +81,3 @@ How this server behaves is set in the plugin's config file, next to the API key,
 - BeamMP cannot read a hardware id, so matching uses the account id and IP address.
 - The notice is shown in chat after the player joins, so a blocked player is removed a moment after joining.
 - If ServerGuardian cannot be reached, the plugin applies your fail mode (default: let players in).
-- Not yet checked on Windows.
