@@ -26,12 +26,24 @@ Anyone who helps run your servers can have their own sign-in, with only what the
 2. They get an email with a link, good for 14 days. It lets them **choose a password**, and confirms their address. You can send it again after an hour.
 3. They sign in and see only what their role allows. Until they follow the link they cannot sign in, but they do take up a place on your team. An invitation nobody follows for 14 days lapses, and frees the place.
 
-One address can belong to only one team. If you invite an address that already has a ServerGuardian account, you get the same answer as for any address, and that person is emailed to say someone tried (nothing changes, and they take no place on your team): if they do not show up as invited, ask them to use another address. This keeps invitations from being used to find out who has an account. A person you removed can be invited again.
+### Someone who already has a ServerGuardian account
+
+A person can belong to **several accounts** and switch between them (see [Working in more than one account](#working-in-more-than-one-account)). If you invite an address that already has a ServerGuardian login with a confirmed email address, they get no link: the invitation appears in their portal (under **Invitations**, in their notifications, and in a banner), and they **accept or decline** it. They keep their own account either way. It shows as **Invited** on your team until they answer, takes up a place meanwhile, and lapses after 14 days.
+
+Either way you get the same answer from the invite form, so it cannot be used to find out who has an account. An address that is already on your team, or whose owner has not confirmed it yet, is told by email that someone tried, and nothing changes. A person you removed can be invited again.
+
+## Working in more than one account
+
+Someone who belongs to more than one account sees a switcher at the top of the sidebar, listing each account with their role in it and how many notifications wait there. Choosing another account reloads the portal in it: the pages, the roles and the notifications are those of that account alone. What someone does in one account never appears in another's activity.
+
+- **Accept or decline** invitations under **Invitations**.
+- **Leave** an account from **Your account**. You cannot leave your last account, or an account you are the only owner of. An owner of the account you left can invite you again.
+- If you are **removed** from the account you are working in, you are moved to another of yours; if it was your only account, you are signed out everywhere.
 
 ## Changing and removing
 
 - **Change** someone's role or servers at any time; it applies the next time they do anything.
-- **Remove** someone and they are signed out straight away, everywhere.
+- **Remove** someone and they lose their place in your account straight away. If they belong to other accounts, those are untouched and they carry on in one of them; if yours was their only one, they are signed out everywhere.
 - Nobody can change or remove **themselves**, and an admin cannot touch an owner or another admin.
 
 ## Appeals and emails
