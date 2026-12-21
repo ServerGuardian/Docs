@@ -2,17 +2,24 @@ import { defineConfig } from "vitepress";
 
 // The public ServerGuardian documentation. No analytics, no third-party fonts or scripts: search is
 // built in and runs in the browser, and the fonts are packages (see theme/index.ts).
+// "/" on a custom domain. Set DOCS_BASE=/Docs/ to serve from https://serverguardian.github.io/Docs/.
+const base = process.env.DOCS_BASE ?? "/";
+
 export default defineConfig({
   title: "ServerGuardian Docs",
   description:
     "How ServerGuardian works for game-server owners and for players: setup, the plugins, the rules, and appeals.",
   lang: "en-GB",
-  // "/" on a custom domain. Set DOCS_BASE=/Docs/ to serve from https://serverguardian.github.io/Docs/.
-  base: process.env.DOCS_BASE ?? "/",
+  base,
   cleanUrls: true,
   // Dates come from git history; a build without it (the test instance image) sets DOCS_LAST_UPDATED=false.
   lastUpdated: process.env.DOCS_LAST_UPDATED !== "false",
-  head: [["link", { rel: "icon", href: "/logo.svg", type: "image/svg+xml" }]],
+  // Head links are not given the base for you, so it is added here. The logo is the shield mark (branding/ in the Website repository).
+  head: [
+    ["link", { rel: "icon", href: `${base}favicon.ico`, sizes: "48x48" }],
+    ["link", { rel: "icon", href: `${base}logo.svg`, type: "image/svg+xml" }],
+    ["link", { rel: "apple-touch-icon", href: `${base}apple-touch-icon.png` }],
+  ],
   themeConfig: {
     logo: "/logo.svg",
     siteTitle: "ServerGuardian Docs",

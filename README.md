@@ -1,3 +1,5 @@
+<img src=".github/serverguardian-shield.svg" alt="ServerGuardian" width="88" align="right">
+
 # ServerGuardian Docs
 
 The public documentation: how ServerGuardian works for game-server owners and for players, how to install the plugins, and the rules. Built with [VitePress](https://vitepress.dev) (Vue 3), in TypeScript, in the same brand style as the web apps.
