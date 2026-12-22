@@ -12,13 +12,13 @@ The portal has a **dashboard for your account** and one **for each server**. Bot
 
 ## How far back each plan can look
 
-| Plan                   | Ranges you can choose                  |
-| ---------------------- | -------------------------------------- |
-| Free                   | 24 hours, 7 days                       |
-| Paid (Pro)             | 24 hours, 7 days, **30 days**          |
-| Higher paid (Business) | 24 hours, 7 days, 30 days, **90 days** |
+| Plan              | Ranges you can choose                  |
+| ----------------- | -------------------------------------- |
+| Free              | 24 hours, 7 days                       |
+| Paid (Pro)        | 24 hours, 7 days, **30 days**          |
+| Higher paid (Max) | 24 hours, 7 days, 30 days, **90 days** |
 
-A range your plan does not include is shown with a lock; choosing it explains what unlocks it. These are first guesses and may change. Business is arranged with us directly for now.
+A range your plan does not include is shown with a lock; choosing it explains what unlocks it. These are first guesses and may change. Max is arranged with us directly for now.
 
 ## What paid plans add
 

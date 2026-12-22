@@ -2,8 +2,8 @@
 
 A webhook sends an event to an address you choose, for example a Discord relay or your own bot, when something happens on your servers. Set them up under **Webhooks** in the portal. Only owners can create or change them.
 
-::: info Business plan
-Webhooks are part of the **Business** plan. On Free and Pro the **Webhooks** page explains this and you cannot add one. If a plan ends, your endpoints stay saved but nothing is sent to them, and they work again if the plan comes back.
+::: info Max plan
+Webhooks are part of the **Max** plan. On Free and Pro the **Webhooks** page explains this and you cannot add one. If a plan ends, your endpoints stay saved but nothing is sent to them, and they work again if the plan comes back.
 :::
 
 ## Events

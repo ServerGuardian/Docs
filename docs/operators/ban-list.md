@@ -22,7 +22,7 @@ Each server has a setting, **share bans**, on by default, in the plugin's [confi
 - does not use bans recorded on your other servers, and
 - does not give its own bans to your other servers.
 
-Its own bans still protect it. The switch changes only how **your own** servers treat each other. It does not hide a ban from other owners: a ban recorded on a server with sharing off still counts, in the usual way, towards other owners' [rules](/guide/rules).
+Its own bans still protect it. The switch changes only how **your own** servers treat each other. It does not hide a ban from other owners: a ban recorded on a server with sharing off still counts, in the usual way, towards other owners' [rules](/guide/rules), unless that server has chosen not to [contribute to the network](/guide/network).
 
 ## What other owners see
 

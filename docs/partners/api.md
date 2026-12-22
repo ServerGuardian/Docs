@@ -28,7 +28,7 @@ Every error has the same shape and a short code. The text is for programmers, no
 | 401    | `unauthorized`          | The key is missing, wrong, revoked or expired                                                                                                                                          |
 | 403    | `partner_suspended`     | Your partner account is suspended. Existing customers stay covered and billed                                                                                                          |
 | 404    | `not_found`             | No such customer or invoice for you                                                                                                                                                    |
-| 422    | `plan_not_offered`      | Your agreement has no price for that plan (Business needs one), so you cannot cover a customer on it                                                                                   |
+| 422    | `plan_not_offered`      | Your agreement has no price for that plan (Max needs one), so you cannot cover a customer on it                                                                                        |
 | 409    | `email_in_use`          | That address already has a ServerGuardian account. Repeated attempts of this kind from one key are limited (`429 rate_limited`), because the answer says which addresses have accounts |
 | 409    | `external_ref_conflict` | That reference exists with a different email address                                                                                                                                   |
 | 409    | `invalid_state`         | The action does not fit the customer's state, for example ending cover that has ended                                                                                                  |
@@ -64,7 +64,7 @@ Customer fields:
 }
 ```
 
-`servers` is optional (up to 5; `platform` is `beammp`, `fivem` or `minecraft`). `plan` is optional and is `pro` unless you say `business`, which works only if your agreement has a Business price (otherwise `422 plan_not_offered`). The customer still creates their API keys and rules themselves.
+`servers` is optional (up to 5; `platform` is `beammp`, `fivem` or `minecraft`). `plan` is optional and is `pro` unless you say `business` (the Max plan), which works only if your agreement has a Max price (otherwise `422 plan_not_offered`). The customer still creates their API keys and rules themselves.
 
 If the customer already exists, the answer is the customer as it is now, including its current `plan`; use the plan call below to change it.
 
@@ -88,7 +88,7 @@ A downgrade is billed from the next day, but the customer's plan changes at once
 ### End and restart cover
 
 - `POST /v1/partner/customers/{id}/end` stops your cover from now. The customer keeps their account on the Free plan and is emailed. Billing for them stops from that moment.
-- `POST /v1/partner/customers/{id}/reactivate` starts cover again, if the customer's account still exists, on the plan they were last on (or on Pro, if your agreement no longer has a Business price). It is billed from now.
+- `POST /v1/partner/customers/{id}/reactivate` starts cover again, if the customer's account still exists, on the plan they were last on (or on Pro, if your agreement no longer has a Max price). It is billed from now.
 
 Both return the customer.
 
@@ -112,7 +112,7 @@ Both return the customer.
 }
 ```
 
-Amounts are in the smallest unit of the currency (pence, cents). `accruedMinor` is what the month would cost if it ended now. `priceBusinessPerCustomerMinor` is `null` if your agreement has no Business price.
+Amounts are in the smallest unit of the currency (pence, cents). `accruedMinor` is what the month would cost if it ended now. `priceBusinessPerCustomerMinor` is `null` if your agreement has no Max price.
 
 ## Invoices
 

@@ -52,13 +52,13 @@ When a player appeals, the email goes to your owners, your admins and the modera
 
 ## Seeing what the team did
 
-Owners and admins can open **Activity** to see who did what: invitations and changes to the team, servers added or changed, join rules edited, API keys made or revoked, bans added by hand, actions lifted, reports and appeals handled, webhooks, and two-step sign-in being turned on or off. Each line says who, when and what, newest first, and marks someone who has since left the team.
+Owners and admins can open **Activity** to see who did what: invitations and changes to the team, servers added or changed, join rules edited, API keys made or revoked, bans added by hand, actions lifted, reports and appeals handled, webhooks, changes to [contributing to the network](/guide/network), and two-step sign-in being turned on or off. Each line says who, when and what, newest first, and marks someone who has since left the team.
 
 It shows **people on your team and your own servers**, never a player: no player id or name, no reason someone typed, no key. It does not show what ServerGuardian staff did on your account. Moderators and viewers cannot see this page.
 
 ## Limits
 
-How many people a team can hold depends on your plan, the owner included: 3 on Free, 10 on Pro and 25 on Business. The Team page shows yours. Pending invitations count. You can send a limited number of new invitations an hour.
+How many people a team can hold depends on your plan, the owner included: 3 on Free, 10 on Pro and 25 on Max. The Team page shows yours. Pending invitations count. You can send a limited number of new invitations an hour.
 
 ## Keep it safe
 

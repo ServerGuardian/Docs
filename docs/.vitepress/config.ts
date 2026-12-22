@@ -40,6 +40,7 @@ export default defineConfig({
           { text: "Getting started", link: "/guide/getting-started" },
           { text: "Server settings", link: "/guide/settings" },
           { text: "Rules", link: "/guide/rules" },
+          { text: "Contributing to the network", link: "/guide/network" },
         ],
       },
       {
