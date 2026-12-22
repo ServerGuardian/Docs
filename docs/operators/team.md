@@ -34,7 +34,7 @@ Either way you get the same answer from the invite form, so it cannot be used to
 
 ## Working in more than one account
 
-Someone who belongs to more than one account sees a switcher at the top of the sidebar, listing each account with their role in it and how many notifications wait there. Choosing another account reloads the portal in it: the pages, the roles and the notifications are those of that account alone. What someone does in one account never appears in another's activity.
+Everyone sees their account and role at the bottom of the sidebar. Someone who belongs to more than one account can open it to switch: it lists each account with their role in it and how many notifications wait there. Choosing another account reloads the portal in it: the pages, the roles and the notifications are those of that account alone. What someone does in one account never appears in another's activity.
 
 - **Accept or decline** invitations under **Invitations**.
 - **Leave** an account from **Your account**. You cannot leave your last account, or an account you are the only owner of. An owner of the account you left can invite you again.
