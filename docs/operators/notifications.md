@@ -32,4 +32,9 @@ A notification you have read is kept for 30 days, and one you have not read for 
 
 ## Email
 
-The emails are unchanged. Security notices are always emailed as well, because you need to know even if you do not open the portal.
+Everything that is a notification is also emailed, so you hear about it without opening the portal. Under **Your account** you can choose which emails you get:
+
+- **New player reports** (the digest), for each account you work in.
+- **Appeals**, **Plan and usage**, **Webhooks** and **Invitations to a team**, once for you wherever you work. You are only offered the ones your roles could be sent.
+
+Switching an email off does not remove the notification from the portal: the bell still shows it. Emails about your password, two-step sign-in and email address are always sent, because you need to know even if you do not open the portal.
